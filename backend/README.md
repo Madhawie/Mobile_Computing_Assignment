@@ -23,7 +23,8 @@ so the conflict rules can be unit-tested without either.
 ## Database (SQL Server)
 
 The connection string is in `src/LittleBloom.Api/appsettings.json`:
-`Server=localhost;Database=LittleBloom;Trusted_Connection=True;TrustServerCertificate=True`.
+`Server=localhost\SQLEXPRESS02;Database=LittleBloom;Trusted_Connection=True;TrustServerCertificate=True`
+(SQL Server Express, instance `SQLEXPRESS02`).
 It uses Windows Authentication, so it contains no password. If SSMS connects with another
 server name (for example `localhost\SQLEXPRESS`), change `Server=` to match.
 
@@ -81,6 +82,10 @@ dotnet user-secrets set "Jwt:SigningKey" "<any random text of 32+ characters>"
 | GET | `/api/conflicts?status=open` | staff |
 | POST | `/api/conflicts/{id}/resolve` | staff |
 | GET, POST | `/api/staff`, `/api/staff/{id}/revoke` | admin |
+| POST, GET | `/api/experiments/reset`, `/seed`, `/stats`, `/sync-log.csv` | admin, Development only |
+
+`src/LittleBloom.Api/LittleBloom.Api.http` has a ready request for each of these: open it in
+Visual Studio and click **Send request** (sign-in first; the token is reused automatically).
 
 ## Run
 ```bash
@@ -92,11 +97,58 @@ Check it: open http://localhost:5000/api/health, expected `{"status":"ok","serve
 
 The Android emulator reaches this server at `http://10.0.2.2:5000/api`.
 
+### Real phones on the same Wi-Fi (two-phone test)
+
+The `http` profile listens on `localhost` only. The `lan` profile listens on every network card:
+```
+dotnet run --project src/LittleBloom.Api --launch-profile lan
+```
+Once per PC, allow port 5000 through Windows Firewall (Command Prompt **as Administrator**):
+```
+netsh advfirewall firewall add rule name="Little Bloom API" dir=in action=allow protocol=TCP localport=5000 profile=private
+```
+Find the PC's Wi-Fi address with `ipconfig` (IPv4 Address, e.g. `192.168.1.20`). Check from the phone's
+browser: `http://192.168.1.20:5000/api/health`. The app is then built with
+`--dart-define=API_BASE_URL=http://192.168.1.20:5000` (see `docs/architecture/connecting.md`).
+The Wi-Fi must be set to a **Private** network in Windows, or the rule above does not apply.
+
 ## Test
 ```bash
 cd backend
 dotnet test
 ```
+
+`dotnet test` also runs the **database tests** in `tests/LittleBloom.Tests/Integration/`. They start the real API
+against a throwaway database `LittleBloom_Test_<random>` on SQL Server LocalDB (`(localdb)\MSSQLLocalDB`,
+installed with Visual Studio), apply the migrations, and delete the database at the end. They check the
+claims the experiments rely on: a retried change is a `duplicate` and saved once (E4); S2 loses an update
+while S3 flags it and keeps the lost value, or merges different fields (E5); tombstones and `Z` times on pull;
+area isolation; unique change numbers when seeding. Not on Windows (or with `LITTLEBLOOM_SKIP_DB_TESTS=1`)
+they show as skipped.
+
+## Experiments with the real server
+
+Every response has `X-Server-Time-Ms`; every push and pull is also written to the `SyncLogs` table
+(api.md section 8). Scripts in `experiments/scripts/` (Python standard library only) drive a run:
+
+```bash
+# before each run: empty the server (and clear the app's data on the emulator)
+python3 experiments/scripts/server_admin.py reset
+
+# E1 data volume: put 50 / 500 / 5000 synthetic mothers on the server, then let the app sync
+python3 experiments/scripts/server_admin.py seed --mothers 500 --area glg-east
+
+# E5 concurrent edits: while the PHM emulator edits the same records offline,
+# the "clinic" edits them on the server; then the emulator syncs
+python3 experiments/scripts/clinic_simulator.py --count 50 --strategy S3 \
+    --entity growthMeasurement --field weightKg --csv experiments/data/e5_clinic.csv
+
+# after the run: server-side numbers
+python3 experiments/scripts/server_admin.py stats
+python3 experiments/scripts/server_admin.py csv --out experiments/data/e1_server_log.csv
+```
+
+Python tests for the scripts: `python3 -m unittest experiments/scripts/test_clinic_simulator.py -v`.
 
 ## Rules
 - No passwords, keys or connection strings in git. Put local values in `appsettings.Development.local.json`
