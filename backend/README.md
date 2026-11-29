@@ -118,6 +118,14 @@ cd backend
 dotnet test
 ```
 
+`dotnet test` also runs the **database tests** in `tests/LittleBloom.Tests/Integration/`. They start the real API
+against a throwaway database `LittleBloom_Test_<random>` on SQL Server LocalDB (`(localdb)\MSSQLLocalDB`,
+installed with Visual Studio), apply the migrations, and delete the database at the end. They check the
+claims the experiments rely on: a retried change is a `duplicate` and saved once (E4); S2 loses an update
+while S3 flags it and keeps the lost value, or merges different fields (E5); tombstones and `Z` times on pull;
+area isolation; unique change numbers when seeding. Not on Windows (or with `LITTLEBLOOM_SKIP_DB_TESTS=1`)
+they show as skipped.
+
 ## Experiments with the real server
 
 Every response has `X-Server-Time-Ms`; every push and pull is also written to the `SyncLogs` table
