@@ -12,6 +12,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <!-- Security pin: AspNetCore.OpenApi 10.0.0 pulls in Microsoft.OpenApi 2.0.0 (GHSA-v5pm-xwqc-g5wc, high).
+         2.7.5 is the patched 2.x version; 3.x has breaking changes and must not be used here. -->
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
     <!-- Needed by the "dotnet ef" tool to create migrations. Not shipped with the app. -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
       <PrivateAssets>all</PrivateAssets>
