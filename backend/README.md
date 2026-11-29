@@ -97,6 +97,21 @@ Check it: open http://localhost:5000/api/health, expected `{"status":"ok","serve
 
 The Android emulator reaches this server at `http://10.0.2.2:5000/api`.
 
+### Real phones on the same Wi-Fi (two-phone test)
+
+The `http` profile listens on `localhost` only. The `lan` profile listens on every network card:
+```
+dotnet run --project src/LittleBloom.Api --launch-profile lan
+```
+Once per PC, allow port 5000 through Windows Firewall (Command Prompt **as Administrator**):
+```
+netsh advfirewall firewall add rule name="Little Bloom API" dir=in action=allow protocol=TCP localport=5000 profile=private
+```
+Find the PC's Wi-Fi address with `ipconfig` (IPv4 Address, e.g. `192.168.1.20`). Check from the phone's
+browser: `http://192.168.1.20:5000/api/health`. The app is then built with
+`--dart-define=API_BASE_URL=http://192.168.1.20:5000` (see `docs/architecture/connecting.md`).
+The Wi-Fi must be set to a **Private** network in Windows, or the rule above does not apply.
+
 ## Test
 ```bash
 cd backend
