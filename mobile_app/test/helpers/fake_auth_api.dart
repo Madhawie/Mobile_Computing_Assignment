@@ -12,6 +12,7 @@ import 'package:little_bloom/core/storage/meta_store.dart';
 const fakeUsers = {
   '+94700000002': ('phm', 'Test PHM', 'glg-east'),
   '+94700000001': ('admin', 'Test Admin', null),
+  '+94700000004': ('supervisor', 'Test Supervisor', null),
   '+94771234567': ('mother', 'Test Mother', 'glg-east'),
 };
 const fakeCode = '000000';

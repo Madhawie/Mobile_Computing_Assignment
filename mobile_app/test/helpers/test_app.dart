@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:little_bloom/app/app.dart';
 import 'package:little_bloom/core/auth/auth_controller.dart';
+import 'package:little_bloom/core/network/api_client.dart';
 import 'package:little_bloom/core/storage/app_database.dart';
 import 'package:little_bloom/data/repositories/app_repositories.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,9 +20,13 @@ Future<AppRepositories> openTestRepos(WidgetTester tester, {DateTime Function()?
   return AppRepositories(store, clock: clock);
 }
 
-/// The whole app with test stores, like main.dart builds it.
-Widget testApp(AuthController auth, AppRepositories repos) => Provider<AppRepositories>.value(
-      value: repos,
+/// The whole app with test stores, like main.dart builds it. [api] is for
+/// screens that call the server directly (conflicts, staff).
+Widget testApp(AuthController auth, AppRepositories repos, {ApiClient? api}) => MultiProvider(
+      providers: [
+        Provider<AppRepositories>.value(value: repos),
+        if (api != null) Provider<ApiClient>.value(value: api),
+      ],
       child: LittleBloomApp(auth: auth),
     );
 

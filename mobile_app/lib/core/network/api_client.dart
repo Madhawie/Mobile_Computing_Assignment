@@ -154,6 +154,36 @@ class ApiClient {
         decode: (j) => ResolveResult.fromJson(j as Map<String, dynamic>),
       );
 
+  /// `GET /api/staff` – staff of the admin's MOH division (admin only).
+  Future<ApiResult<List<StaffMember>>> staff() => _send(
+        'GET',
+        '/api/staff',
+        decode: (j) => (j as List).map((s) => StaffMember.fromJson(s as Map<String, dynamic>)).toList(),
+      );
+
+  /// `POST /api/staff`: [role] `phm` (needs [areaId]) or `supervisor`.
+  /// 409 `PHONE_ALREADY_REGISTERED` if the number has an account.
+  Future<ApiResult<StaffMember>> createStaff({
+    required String name,
+    required String phone,
+    required String role,
+    String? areaId,
+  }) =>
+      _send(
+        'POST',
+        '/api/staff',
+        body: {'name': name, 'phone': phone, 'role': role, 'areaId': areaId},
+        decode: (j) => StaffMember.fromJson(j as Map<String, dynamic>),
+      );
+
+  /// `POST /api/staff/{id}/revoke`: signs this person out of every phone
+  /// (lost phone). Returns how many phones were signed out.
+  Future<ApiResult<int>> revokeStaff(String id) => _send(
+        'POST',
+        '/api/staff/$id/revoke',
+        decode: (j) => ((j as Map<String, dynamic>)['revokedDevices'] as num).toInt(),
+      );
+
   void close() => _http.close();
 
   // ------------------------------------------------------------ plumbing

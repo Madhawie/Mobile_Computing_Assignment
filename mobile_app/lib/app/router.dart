@@ -44,6 +44,9 @@ import '../features/moh/moh_view_model.dart';
 import '../features/moh/mothers/moh_mothers_screen.dart';
 import '../features/moh/overview/moh_overview_screen.dart';
 import '../features/moh/reports/moh_reports_screen.dart';
+import '../features/moh/staff/add_staff_screen.dart';
+import '../features/moh/staff/staff_screen.dart';
+import '../features/moh/staff/staff_view_model.dart';
 import 'routes.dart';
 
 /// The app's screens. go_router asks [authRedirect] before every move and
@@ -159,7 +162,23 @@ GoRouter createRouter(AuthController auth) => GoRouter(
               builder: (_, _) => MohMothersScreen(canAdd: auth.role == UserRole.admin),
             ),
             GoRoute(path: Routes.mohReports, builder: (_, _) => const MohReportsScreen()),
+            GoRoute(
+              path: Routes.mohStaff,
+              redirect: (_, _) => auth.role == UserRole.admin ? null : Routes.mohHome,
+              builder: (context, _) => ChangeNotifierProvider(
+                create: (c) => StaffViewModel(c.read<ApiClient>())..load(),
+                child: const StaffScreen(),
+              ),
+            ),
           ],
+        ),
+        GoRoute(
+          path: Routes.mohAddStaff,
+          redirect: (_, _) => auth.role == UserRole.admin ? null : Routes.mohHome,
+          builder: (context, _) => FutureBuilder<List<String>>(
+            future: context.read<AppRepositories>().mothers.areaIds(),
+            builder: (_, snap) => AddStaffScreen(knownAreas: snap.data ?? const []),
+          ),
         ),
         GoRoute(
           path: '/moh/mother/:id',
