@@ -767,4 +767,179 @@ class AppLocalizationsEn extends AppLocalizations {
   String birthWeightValue(String weight) {
     return 'Birth weight $weight';
   }
+
+  @override
+  String get tabOverview => 'Overview';
+
+  @override
+  String get tabMothers => 'Mothers';
+
+  @override
+  String get tabReports => 'Reports';
+
+  @override
+  String get tabStaff => 'Staff';
+
+  @override
+  String mohName(String name) {
+    return 'MOH $name';
+  }
+
+  @override
+  String get areaOverview => 'Area overview';
+
+  @override
+  String get childrenUnder5 => 'Children under 5';
+
+  @override
+  String get pregnantMothers => 'Pregnant mothers';
+
+  @override
+  String get weighingUpToDate => 'Weighing up to date';
+
+  @override
+  String get vaccinesOnTime => 'Vaccines on time';
+
+  @override
+  String get phmAreas => 'PHM areas';
+
+  @override
+  String areaLine(int mothers, int children, int watch) {
+    return '$mothers mothers · $children children · $watch to watch';
+  }
+
+  @override
+  String lastRecordOn(String date) {
+    return 'Last record $date';
+  }
+
+  @override
+  String quietDays(int days) {
+    return 'No new records for $days days';
+  }
+
+  @override
+  String countedOnPhone(String lastSync) {
+    return 'Counted from the records on this phone. $lastSync';
+  }
+
+  @override
+  String get noAreaRecords => 'No records synced yet. Pull down to sync.';
+
+  @override
+  String get monthlyReport => 'Monthly report';
+
+  @override
+  String get childrenWeighed => 'Children weighed';
+
+  @override
+  String get lowWeightCount => 'Low weight (orange or red)';
+
+  @override
+  String get vaccinesGiven => 'Vaccines given';
+
+  @override
+  String get childrenVaccinesLate => 'Children with late vaccines';
+
+  @override
+  String get pregnancyVisitsCount => 'Pregnancy visits';
+
+  @override
+  String get babiesBorn => 'Babies born';
+
+  @override
+  String get copyReport => 'Copy report (CSV)';
+
+  @override
+  String get reportCopied =>
+      'Report copied. Paste it into a spreadsheet or an email.';
+
+  @override
+  String get reportNote =>
+      'Only records synced to this phone are counted. An area that has not sent its records yet is missing.';
+
+  @override
+  String get staffAccounts => 'Staff accounts';
+
+  @override
+  String get addStaffAccount => 'Add staff account';
+
+  @override
+  String get roleLabel => 'Role';
+
+  @override
+  String get staffRolePhm => 'PHM';
+
+  @override
+  String get staffRoleSupervisor => 'Supervisor';
+
+  @override
+  String get staffRoleAdmin => 'Admin';
+
+  @override
+  String get supervisorHelp =>
+      'PHNS, SPHM or MOH: sees every area and can correct records, but does not add new ones.';
+
+  @override
+  String get areaLabel => 'PHM area';
+
+  @override
+  String areaHint(String example) {
+    return 'e.g. $example';
+  }
+
+  @override
+  String areaRequired(String example) {
+    return 'Choose an area of this MOH, e.g. $example.';
+  }
+
+  @override
+  String get staffFirstSignIn =>
+      'On the first sign-in they get an SMS code, then set their own 4-digit PIN.';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get staffActive => 'Active';
+
+  @override
+  String get staffBlocked => 'Blocked';
+
+  @override
+  String get signOutPhones => 'Sign out all phones';
+
+  @override
+  String signOutPhonesConfirm(String name) {
+    return 'Sign $name out of every phone? Use this when a phone is lost. Records already sent stay on the server.';
+  }
+
+  @override
+  String phonesSignedOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phones signed out.',
+      one: '1 phone signed out.',
+      zero: 'No phone was signed in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staffNeedsSignal =>
+      'Staff accounts are kept on the server. Try again when you have signal.';
+
+  @override
+  String get phoneHasAccount => 'This mobile number already has an account.';
+
+  @override
+  String get accountCreated => 'Account created. They can sign in now.';
+
+  @override
+  String get wholeMohArea => 'whole MOH area';
+
+  @override
+  String get viewOnly =>
+      'View only: supervisors correct records but do not add new ones.';
 }

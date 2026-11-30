@@ -467,5 +467,122 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tabOverview": "Overview",
+  "tabMothers": "Mothers",
+  "tabReports": "Reports",
+  "tabStaff": "Staff",
+  "mohName": "MOH {name}",
+  "@mohName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "areaOverview": "Area overview",
+  "childrenUnder5": "Children under 5",
+  "pregnantMothers": "Pregnant mothers",
+  "weighingUpToDate": "Weighing up to date",
+  "vaccinesOnTime": "Vaccines on time",
+  "phmAreas": "PHM areas",
+  "areaLine": "{mothers} mothers · {children} children · {watch} to watch",
+  "@areaLine": {
+    "placeholders": {
+      "mothers": {
+        "type": "int"
+      },
+      "children": {
+        "type": "int"
+      },
+      "watch": {
+        "type": "int"
+      }
+    }
+  },
+  "lastRecordOn": "Last record {date}",
+  "@lastRecordOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quietDays": "No new records for {days} days",
+  "@quietDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "countedOnPhone": "Counted from the records on this phone. {lastSync}",
+  "@countedOnPhone": {
+    "placeholders": {
+      "lastSync": {
+        "type": "String"
+      }
+    }
+  },
+  "noAreaRecords": "No records synced yet. Pull down to sync.",
+  "monthlyReport": "Monthly report",
+  "childrenWeighed": "Children weighed",
+  "lowWeightCount": "Low weight (orange or red)",
+  "vaccinesGiven": "Vaccines given",
+  "childrenVaccinesLate": "Children with late vaccines",
+  "pregnancyVisitsCount": "Pregnancy visits",
+  "babiesBorn": "Babies born",
+  "copyReport": "Copy report (CSV)",
+  "reportCopied": "Report copied. Paste it into a spreadsheet or an email.",
+  "reportNote": "Only records synced to this phone are counted. An area that has not sent its records yet is missing.",
+  "staffAccounts": "Staff accounts",
+  "addStaffAccount": "Add staff account",
+  "roleLabel": "Role",
+  "staffRolePhm": "PHM",
+  "staffRoleSupervisor": "Supervisor",
+  "staffRoleAdmin": "Admin",
+  "supervisorHelp": "PHNS, SPHM or MOH: sees every area and can correct records, but does not add new ones.",
+  "areaLabel": "PHM area",
+  "areaHint": "e.g. {example}",
+  "@areaHint": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "areaRequired": "Choose an area of this MOH, e.g. {example}.",
+  "@areaRequired": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "staffFirstSignIn": "On the first sign-in they get an SMS code, then set their own 4-digit PIN.",
+  "createAccount": "Create account",
+  "staffActive": "Active",
+  "staffBlocked": "Blocked",
+  "signOutPhones": "Sign out all phones",
+  "signOutPhonesConfirm": "Sign {name} out of every phone? Use this when a phone is lost. Records already sent stay on the server.",
+  "@signOutPhonesConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phonesSignedOut": "{count, plural, =0{No phone was signed in.} =1{1 phone signed out.} other{{count} phones signed out.}}",
+  "@phonesSignedOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffNeedsSignal": "Staff accounts are kept on the server. Try again when you have signal.",
+  "phoneHasAccount": "This mobile number already has an account.",
+  "accountCreated": "Account created. They can sign in now.",
+  "wholeMohArea": "whole MOH area",
+  "viewOnly": "View only: supervisors correct records but do not add new ones."
 }

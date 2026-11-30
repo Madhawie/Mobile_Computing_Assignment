@@ -1347,6 +1347,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Birth weight {weight}'**
   String birthWeightValue(String weight);
+
+  /// No description provided for @tabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tabOverview;
+
+  /// No description provided for @tabMothers.
+  ///
+  /// In en, this message translates to:
+  /// **'Mothers'**
+  String get tabMothers;
+
+  /// No description provided for @tabReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get tabReports;
+
+  /// No description provided for @tabStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get tabStaff;
+
+  /// No description provided for @mohName.
+  ///
+  /// In en, this message translates to:
+  /// **'MOH {name}'**
+  String mohName(String name);
+
+  /// No description provided for @areaOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Area overview'**
+  String get areaOverview;
+
+  /// No description provided for @childrenUnder5.
+  ///
+  /// In en, this message translates to:
+  /// **'Children under 5'**
+  String get childrenUnder5;
+
+  /// No description provided for @pregnantMothers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnant mothers'**
+  String get pregnantMothers;
+
+  /// No description provided for @weighingUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing up to date'**
+  String get weighingUpToDate;
+
+  /// No description provided for @vaccinesOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccines on time'**
+  String get vaccinesOnTime;
+
+  /// No description provided for @phmAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'PHM areas'**
+  String get phmAreas;
+
+  /// No description provided for @areaLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{mothers} mothers · {children} children · {watch} to watch'**
+  String areaLine(int mothers, int children, int watch);
+
+  /// No description provided for @lastRecordOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last record {date}'**
+  String lastRecordOn(String date);
+
+  /// No description provided for @quietDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No new records for {days} days'**
+  String quietDays(int days);
+
+  /// No description provided for @countedOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from the records on this phone. {lastSync}'**
+  String countedOnPhone(String lastSync);
+
+  /// No description provided for @noAreaRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records synced yet. Pull down to sync.'**
+  String get noAreaRecords;
+
+  /// No description provided for @monthlyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get monthlyReport;
+
+  /// No description provided for @childrenWeighed.
+  ///
+  /// In en, this message translates to:
+  /// **'Children weighed'**
+  String get childrenWeighed;
+
+  /// No description provided for @lowWeightCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Low weight (orange or red)'**
+  String get lowWeightCount;
+
+  /// No description provided for @vaccinesGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccines given'**
+  String get vaccinesGiven;
+
+  /// No description provided for @childrenVaccinesLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Children with late vaccines'**
+  String get childrenVaccinesLate;
+
+  /// No description provided for @pregnancyVisitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy visits'**
+  String get pregnancyVisitsCount;
+
+  /// No description provided for @babiesBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Babies born'**
+  String get babiesBorn;
+
+  /// No description provided for @copyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy report (CSV)'**
+  String get copyReport;
+
+  /// No description provided for @reportCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Report copied. Paste it into a spreadsheet or an email.'**
+  String get reportCopied;
+
+  /// No description provided for @reportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only records synced to this phone are counted. An area that has not sent its records yet is missing.'**
+  String get reportNote;
+
+  /// No description provided for @staffAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff accounts'**
+  String get staffAccounts;
+
+  /// No description provided for @addStaffAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add staff account'**
+  String get addStaffAccount;
+
+  /// No description provided for @roleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get roleLabel;
+
+  /// No description provided for @staffRolePhm.
+  ///
+  /// In en, this message translates to:
+  /// **'PHM'**
+  String get staffRolePhm;
+
+  /// No description provided for @staffRoleSupervisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor'**
+  String get staffRoleSupervisor;
+
+  /// No description provided for @staffRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get staffRoleAdmin;
+
+  /// No description provided for @supervisorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'PHNS, SPHM or MOH: sees every area and can correct records, but does not add new ones.'**
+  String get supervisorHelp;
+
+  /// No description provided for @areaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PHM area'**
+  String get areaLabel;
+
+  /// No description provided for @areaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {example}'**
+  String areaHint(String example);
+
+  /// No description provided for @areaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an area of this MOH, e.g. {example}.'**
+  String areaRequired(String example);
+
+  /// No description provided for @staffFirstSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'On the first sign-in they get an SMS code, then set their own 4-digit PIN.'**
+  String get staffFirstSignIn;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @staffActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get staffActive;
+
+  /// No description provided for @staffBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get staffBlocked;
+
+  /// No description provided for @signOutPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all phones'**
+  String get signOutPhones;
+
+  /// No description provided for @signOutPhonesConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign {name} out of every phone? Use this when a phone is lost. Records already sent stay on the server.'**
+  String signOutPhonesConfirm(String name);
+
+  /// No description provided for @phonesSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No phone was signed in.} =1{1 phone signed out.} other{{count} phones signed out.}}'**
+  String phonesSignedOut(int count);
+
+  /// No description provided for @staffNeedsSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff accounts are kept on the server. Try again when you have signal.'**
+  String get staffNeedsSignal;
+
+  /// No description provided for @phoneHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This mobile number already has an account.'**
+  String get phoneHasAccount;
+
+  /// No description provided for @accountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. They can sign in now.'**
+  String get accountCreated;
+
+  /// No description provided for @wholeMohArea.
+  ///
+  /// In en, this message translates to:
+  /// **'whole MOH area'**
+  String get wholeMohArea;
+
+  /// No description provided for @viewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only: supervisors correct records but do not add new ones.'**
+  String get viewOnly;
 }
 
 class _AppLocalizationsDelegate

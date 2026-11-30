@@ -12,7 +12,6 @@ import '../features/common/auth/set_pin_screen.dart';
 import '../features/common/auth/unlock_screen.dart';
 import '../data/repositories/app_repositories.dart';
 import '../core/network/api_client.dart';
-import '../features/common/home_placeholder.dart';
 import '../features/phm/conflicts/conflicts_screen.dart';
 import '../features/phm/conflicts/conflicts_view_model.dart';
 import '../features/phm/dashboard/today_screen.dart';
@@ -39,6 +38,10 @@ import '../features/parent/home/mother_view_model.dart';
 import '../features/parent/mother_shell.dart';
 import '../features/parent/pregnancy/pregnancy_screen.dart';
 import '../features/parent/vaccines/vaccines_screen.dart';
+import '../core/constants/user_role.dart';
+import '../features/moh/moh_shell.dart';
+import '../features/moh/moh_view_model.dart';
+import '../features/moh/overview/moh_overview_screen.dart';
 import 'routes.dart';
 
 /// The app's screens. go_router asks [authRedirect] before every move and
@@ -140,8 +143,18 @@ GoRouter createRouter(AuthController auth) => GoRouter(
             ),
           ],
         ),
-        // MOH home: real screens on Day 17.
-        GoRoute(path: Routes.mohHome, builder: (_, _) => const HomePlaceholder()),
+        // MOH office (supervisor, admin): one view model for the tabs.
+        ShellRoute(
+          builder: (context, state, child) => ChangeNotifierProvider(
+            create: (c) => MohViewModel(c.read<AppRepositories>(),
+                mohId: auth.session?.user.mohId ?? '', sync: _syncOf(c))..load(),
+            child: MohShell(location: state.uri.path, isAdmin: auth.role == UserRole.admin, child: child),
+          ),
+          routes: [
+            GoRoute(path: Routes.mohHome, builder: (_, _) => const MohOverviewScreen()),
+          ],
+        ),
+
       ],
     );
 
