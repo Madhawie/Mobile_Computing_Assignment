@@ -60,11 +60,17 @@ class ApiClient {
     this.timeout = const Duration(seconds: 30),
     this.networkProfile,
     this.onTokenExpired,
-  })  : baseUrl = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl,
+  })  : _baseUrl = _trim(baseUrl),
         _http = client ?? http.Client();
 
-  /// e.g. `http://10.0.2.2:5000` (no trailing slash).
-  final String baseUrl;
+  String _baseUrl;
+
+  /// e.g. `http://10.0.2.2:5000` (no trailing slash). Can change while the
+  /// app runs: the tester screen points it at Toxiproxy for experiments.
+  String get baseUrl => _baseUrl;
+  set baseUrl(String url) => _baseUrl = _trim(url);
+
+  static String _trim(String url) => url.endsWith('/') ? url.substring(0, url.length - 1) : url;
   final Duration timeout;
 
   /// Sent as `X-Network-Profile` (4G / 3G / 2G) so server logs match the

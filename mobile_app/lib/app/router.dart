@@ -47,6 +47,8 @@ import '../features/moh/reports/moh_reports_screen.dart';
 import '../features/moh/staff/add_staff_screen.dart';
 import '../features/moh/staff/staff_screen.dart';
 import '../features/moh/staff/staff_view_model.dart';
+import '../features/tester/tester_screen.dart';
+import '../features/tester/tester_view_model.dart';
 import 'routes.dart';
 
 /// The app's screens. go_router asks [authRedirect] before every move and
@@ -112,6 +114,19 @@ GoRouter createRouter(AuthController auth) => GoRouter(
         GoRoute(
           path: '/phm/mother/:id/visit',
           builder: (_, state) => AntenatalVisitScreen(motherId: state.pathParameters['id']!),
+        ),
+        // Hidden experiment tools (long press on the Sync title).
+        GoRoute(
+          path: Routes.phmTester,
+          builder: (context, _) => ChangeNotifierProvider(
+            create: (c) => TesterViewModel(
+              repos: c.read<AppRepositories>(),
+              api: c.read<ApiClient>(),
+              sync: c.read<SyncController>(),
+              areaId: _areaOf(auth),
+            )..load(),
+            child: const TesterScreen(),
+          ),
         ),
         GoRoute(
           path: Routes.phmConflicts,
