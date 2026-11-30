@@ -41,7 +41,9 @@ import '../features/parent/vaccines/vaccines_screen.dart';
 import '../core/constants/user_role.dart';
 import '../features/moh/moh_shell.dart';
 import '../features/moh/moh_view_model.dart';
+import '../features/moh/mothers/moh_mothers_screen.dart';
 import '../features/moh/overview/moh_overview_screen.dart';
+import '../features/moh/reports/moh_reports_screen.dart';
 import 'routes.dart';
 
 /// The app's screens. go_router asks [authRedirect] before every move and
@@ -152,9 +154,21 @@ GoRouter createRouter(AuthController auth) => GoRouter(
           ),
           routes: [
             GoRoute(path: Routes.mohHome, builder: (_, _) => const MohOverviewScreen()),
+            GoRoute(
+              path: Routes.mohMothers,
+              builder: (_, _) => MohMothersScreen(canAdd: auth.role == UserRole.admin),
+            ),
+            GoRoute(path: Routes.mohReports, builder: (_, _) => const MohReportsScreen()),
           ],
         ),
-
+        GoRoute(
+          path: '/moh/mother/:id',
+          builder: (context, state) => ChangeNotifierProvider(
+            create: (c) => MotherDetailViewModel(c.read<AppRepositories>(),
+                motherId: state.pathParameters['id']!)..load(),
+            child: MotherDetailScreen(readOnly: auth.role != UserRole.admin),
+          ),
+        ),
       ],
     );
 
@@ -198,5 +212,10 @@ String? authRedirect(AuthController auth, String location) {
   if (Routes.signInScreens.contains(location)) return home;
   const homes = [Routes.motherHome, Routes.phmHome, Routes.mohHome];
   final otherHome = homes.any((h) => h != home && (location == h || location.startsWith('$h/')));
+  // MOH staff open the PHM's record pages and forms (not her tabs).
+  final mohStaff = auth.role == UserRole.supervisor || auth.role == UserRole.admin;
+  if (otherHome && mohStaff && location.startsWith('${Routes.phmHome}/') && !Routes.phmTabs.contains(location)) {
+    return null;
+  }
   return otherHome ? home : null;
 }

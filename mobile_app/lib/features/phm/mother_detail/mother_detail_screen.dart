@@ -12,8 +12,12 @@ import '../phm_format.dart';
 import 'mother_detail_view_model.dart';
 
 /// P5 · Mother: contact, pregnancy, visits and children on one page.
+/// Also opened from the MOH office; [readOnly] for a supervisor, whom the
+/// server does not let add new records (PushService: FORBIDDEN).
 class MotherDetailScreen extends StatelessWidget {
-  const MotherDetailScreen({super.key});
+  const MotherDetailScreen({super.key, this.readOnly = false});
+
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -62,15 +66,17 @@ class MotherDetailScreen extends StatelessWidget {
                               if (m.isPregnant) ...[
                                 const SizedBox(height: 12),
                                 _PregnancyCard(vm: vm, format: f),
-                                const SizedBox(height: 10),
-                                PrimaryButton(
-                                  label: t.recordVisit,
-                                  icon: Icons.add_rounded,
-                                  onPressed: () async {
-                                    await context.push(Routes.phmRecordVisit(m.id));
-                                    await vm.load();
-                                  },
-                                ),
+                                if (!readOnly) ...[
+                                  const SizedBox(height: 10),
+                                  PrimaryButton(
+                                    label: t.recordVisit,
+                                    icon: Icons.add_rounded,
+                                    onPressed: () async {
+                                      await context.push(Routes.phmRecordVisit(m.id));
+                                      await vm.load();
+                                    },
+                                  ),
+                                ],
                               ],
                               _Section(t.pregnancyVisits),
                               if (vm.visits.isEmpty)
@@ -86,7 +92,9 @@ class MotherDetailScreen extends StatelessWidget {
                                     summary: c,
                                     format: f,
                                     today: vm.today,
-                                    onTap: () async {
+                                    onTap: readOnly
+                                        ? null
+                                        : () async {
                                       final route = await _chooseRecord(context, c.child);
                                       if (route == null || !context.mounted) return;
                                       await context.push(route);
@@ -94,6 +102,7 @@ class MotherDetailScreen extends StatelessWidget {
                                     },
                                   ),
                               const SizedBox(height: 8),
+                              if (!readOnly)
                               SecondaryButton(
                                 label: t.addChild,
                                 onPressed: () async {

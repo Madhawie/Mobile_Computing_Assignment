@@ -21,6 +21,13 @@ class MotherRepository extends RecordRepository<Mother> {
   Future<List<Mother>> inArea(String areaId) =>
       list(where: 'area_id = ?', whereArgs: [areaId], orderBy: 'full_name COLLATE NOCASE');
 
+  /// Every PHM area that has a mother on this phone, A–Z.
+  Future<List<String>> areaIds() async => [
+        for (final r in await db.rawQuery(
+            'SELECT DISTINCT area_id FROM ${Tables.mothers} WHERE deleted = 0 ORDER BY area_id'))
+          r['area_id'] as String
+      ];
+
   /// Search by part of the name or phone number.
   Future<List<Mother>> search(String text) {
     final like = '%${text.trim()}%';
