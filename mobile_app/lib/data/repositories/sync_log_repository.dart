@@ -31,6 +31,9 @@ class SyncLogRepository {
     return '${lines.join('\n')}\n';
   }
 
+  /// Empties the log (tester screen, after the CSV was saved).
+  Future<void> clear() => _store.db.delete(Tables.syncLog);
+
   /// Quotes a cell only when needed (comma, quote or newline inside).
   static String _cell(Object? v) {
     final s = '${v ?? ''}';
