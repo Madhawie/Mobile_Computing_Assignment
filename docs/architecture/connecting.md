@@ -44,6 +44,26 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.20:5000
 
 Sign in as staff with `+94700000002` and code `000000`, then set a PIN.
 
+## 3a. Running on a real Android phone (problems met on 2026-12-01)
+
+The experiments use a real phone (timings closer to a PHM's phone); the emulator is kept for the demo.
+Pick the device with `-d`: `flutter devices` lists the ids.
+
+```bash
+flutter run -d <phone-id> --dart-define=API_BASE_URL=http://<Mac Wi-Fi IP>:5000       # try-out
+flutter run --profile -d <phone-id> --dart-define=API_BASE_URL=http://<Mac Wi-Fi IP>:8666  # experiments, via Toxiproxy
+```
+
+| Problem | Cause | Fix |
+|---|---|---|
+| `adb devices` lists nothing | USB debugging off, charge-only cable, or prompt not accepted | Developer options → USB debugging; a data cable; accept "Allow USB debugging?" |
+| `protocol fault (couldn't read status)` after `adb kill-server` | Android Studio restarted its own adb at the same moment | Just run `adb devices` again |
+| Mock server: `Address already in use` on port 5000 | macOS AirPlay Receiver listens on 5000 | System Settings → General → AirDrop & Handoff → AirPlay Receiver off (or `--port 5050`) |
+| Gradle / Dart: `Remote host terminated the handshake` | The campus Wi-Fi cuts the TLS handshakes of Java and Dart (curl still works) | Do the first build over the phone's hotspot; later builds use the cache |
+| `INSTALL_FAILED_USER_RESTRICTED` (Xiaomi / Redmi) | Installs from a computer are blocked | Developer options → Install via USB on (needs SIM + Mi account), then tap Install on the prompt within 10 s |
+
+A real phone cannot use `10.0.2.2`; use the Mac's Wi-Fi IP, which changes from network to network.
+
 ## 4. Two-device test (PHM in the field + clinic)
 
 1. Sign in on the emulator **and** on the real phone with `+94700000002`.
