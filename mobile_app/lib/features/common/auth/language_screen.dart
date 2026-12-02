@@ -19,12 +19,17 @@ class LanguageScreen extends StatelessWidget {
     final current = context.watch<AuthController>().language;
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+        // Scrolls on small phones or with large text, instead of overflowing.
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.local_florist_rounded, size: 56, color: AppColors.motherDark),
+              // Opening illustration (assets/brand/README.md says where it comes from).
+              Center(
+                child: Image.asset('assets/brand/opening.webp',
+                    height: 200, semanticLabel: 'A mother holding her baby'),
+              ),
               const SizedBox(height: 16),
               Text(t.welcome,
                   textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
