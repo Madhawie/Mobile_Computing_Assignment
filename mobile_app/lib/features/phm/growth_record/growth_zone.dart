@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../../../data/models/models.dart';
@@ -69,6 +70,11 @@ class GrowthReference {
   }
 
   static Future<GrowthReference?>? _cached;
+
+  /// Tests start each case with a fresh load (a cached future from an
+  /// earlier test's fake clock never completes in the next one).
+  @visibleForTesting
+  static void clearCache() => _cached = null;
 
   /// Loads the WHO table once. Returns null when the file is not in the app
   /// yet: the growth form then saves the weight but shows no zone.

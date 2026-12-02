@@ -28,8 +28,17 @@ class Routes {
   static String phmRecordVaccine(String childId) => '/phm/child/$childId/vaccine';
   static String phmRecordVisit(String motherId) => '/phm/mother/$motherId/visit';
   static const phmConflicts = '/phm/check';
+  static const phmTester = '/phm/sync/tester';
   static const phmSync = '/phm/sync';
   static const mohHome = '/moh';
+  static const mohMothers = '/moh/mothers';
+  static const mohReports = '/moh/reports';
+  static const mohStaff = '/moh/staff';
+  static const mohAddStaff = '/moh/staff/new';
+  static String mohMother(String id) => '/moh/mother/$id';
+
+  /// PHM tab pages; record pages under /phm/ are shared with MOH staff.
+  static const phmTabs = {phmHome, phmRegister, phmSync};
 
   /// Screens used before the app is open.
   static const signInScreens = {language, role, phone, code, setPin, unlock};

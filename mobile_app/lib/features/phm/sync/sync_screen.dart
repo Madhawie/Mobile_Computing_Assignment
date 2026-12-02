@@ -1,7 +1,9 @@
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../app/routes.dart';
 import '../../../core/sync/sync_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/models.dart';
@@ -28,7 +30,11 @@ class SyncScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
           children: [
-            Text(t.syncTab, style: Theme.of(context).textTheme.headlineMedium),
+            // Long press: hidden tester screen for the experiments (Day 18).
+            GestureDetector(
+              onLongPress: () => context.push(Routes.phmTester),
+              child: Text(t.syncTab, style: Theme.of(context).textTheme.headlineMedium),
+            ),
             Text(t.syncSubtitle, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 16),
             _StatusCard(sync: sync, format: f),

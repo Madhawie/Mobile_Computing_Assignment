@@ -769,4 +769,180 @@ class AppLocalizationsSi extends AppLocalizations {
   String birthWeightValue(String weight) {
     return 'උපත් බර $weight';
   }
+
+  @override
+  String get tabOverview => 'දළ විශ්ලේෂණය';
+
+  @override
+  String get tabMothers => 'මව්වරුන්';
+
+  @override
+  String get tabReports => 'වාර්තා';
+
+  @override
+  String get tabStaff => 'කාර්ය මණ්ඩලය';
+
+  @override
+  String mohName(String name) {
+    return 'MOH $name';
+  }
+
+  @override
+  String get areaOverview => 'ප්‍රදේශ දළ විශ්ලේෂණය';
+
+  @override
+  String get childrenUnder5 => 'වයස 5ට අඩු දරුවන්';
+
+  @override
+  String get pregnantMothers => 'ගර්භණී මව්වරුන්';
+
+  @override
+  String get weighingUpToDate => 'බර මැනීම නියමිත පරිදි';
+
+  @override
+  String get vaccinesOnTime => 'එන්නත් නියමිත වේලාවට';
+
+  @override
+  String get phmAreas => 'PHM ප්‍රදේශ';
+
+  @override
+  String areaLine(int mothers, int children, int watch) {
+    return 'මව්වරුන් $mothers · දරුවන් $children · අවධානයට $watch';
+  }
+
+  @override
+  String lastRecordOn(String date) {
+    return 'අවසන් වාර්තාව $date';
+  }
+
+  @override
+  String quietDays(int days) {
+    return 'දින $days ක් නව වාර්තා නැත';
+  }
+
+  @override
+  String countedOnPhone(String lastSync) {
+    return 'මෙම දුරකථනයේ වාර්තා අනුව ගණන් කළා. $lastSync';
+  }
+
+  @override
+  String get noAreaRecords =>
+      'තවම වාර්තා සමමුහුර්ත කර නැත. සමමුහුර්ත කිරීමට පහළට අදින්න.';
+
+  @override
+  String get monthlyReport => 'මාසික වාර්තාව';
+
+  @override
+  String get childrenWeighed => 'බර මැනූ දරුවන්';
+
+  @override
+  String get lowWeightCount => 'අඩු බර (තැඹිලි හෝ රතු)';
+
+  @override
+  String get vaccinesGiven => 'ලබා දුන් එන්නත්';
+
+  @override
+  String get childrenVaccinesLate => 'එන්නත් ප්‍රමාද වූ දරුවන්';
+
+  @override
+  String get pregnancyVisitsCount => 'ගර්භණී පැමිණීම්';
+
+  @override
+  String get babiesBorn => 'උපන් දරුවන්';
+
+  @override
+  String get copyReport => 'වාර්තාව පිටපත් කරන්න (CSV)';
+
+  @override
+  String get reportCopied =>
+      'වාර්තාව පිටපත් විය. පැතුරුම්පතකට හෝ ඊමේල් එකකට අලවන්න.';
+
+  @override
+  String get reportNote =>
+      'මෙම දුරකථනයට සමමුහුර්ත වූ වාර්තා පමණක් ගණන් කෙරේ. තවම වාර්තා නොයැවූ ප්‍රදේශ ඇතුළත් නැත.';
+
+  @override
+  String get staffAccounts => 'කාර්ය මණ්ඩල ගිණුම්';
+
+  @override
+  String get addStaffAccount => 'කාර්ය මණ්ඩල ගිණුමක් එක් කරන්න';
+
+  @override
+  String get roleLabel => 'භූමිකාව';
+
+  @override
+  String get staffRolePhm => 'PHM';
+
+  @override
+  String get staffRoleSupervisor => 'අධීක්ෂක';
+
+  @override
+  String get staffRoleAdmin => 'පරිපාලක';
+
+  @override
+  String get supervisorHelp =>
+      'PHNS, SPHM හෝ MOH: සියලු ප්‍රදේශ දකින අතර වාර්තා නිවැරදි කළ හැක, නමුත් අලුත් ඒවා එක් නොකරයි.';
+
+  @override
+  String get areaLabel => 'PHM ප්‍රදේශය';
+
+  @override
+  String areaHint(String example) {
+    return 'උදා. $example';
+  }
+
+  @override
+  String areaRequired(String example) {
+    return 'මෙම MOH හි ප්‍රදේශයක් තෝරන්න, උදා. $example.';
+  }
+
+  @override
+  String get staffFirstSignIn =>
+      'පළමු පිවිසුමේදී SMS කේතයක් ලැබේ, පසුව ඔවුන්ගේම ඉලක්කම් 4 PIN එකක් සකසයි.';
+
+  @override
+  String get createAccount => 'ගිණුම සාදන්න';
+
+  @override
+  String get staffActive => 'සක්‍රියයි';
+
+  @override
+  String get staffBlocked => 'අවහිරයි';
+
+  @override
+  String get signOutPhones => 'සියලු දුරකථන වලින් ඉවත් කරන්න';
+
+  @override
+  String signOutPhonesConfirm(String name) {
+    return '$name සියලු දුරකථන වලින් ඉවත් කරන්නද? දුරකථනයක් නැති වූ විට මෙය භාවිත කරන්න. යවා ඇති වාර්තා සේවාදායකයේ පවතී.';
+  }
+
+  @override
+  String phonesSignedOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'දුරකථන $countක් ඉවත් කළා.',
+      one: 'දුරකථන 1ක් ඉවත් කළා.',
+      zero: 'කිසිදු දුරකථනයක් පිවිසී නැත.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staffNeedsSignal =>
+      'කාර්ය මණ්ඩල ගිණුම් සේවාදායකයේ ඇත. සංඥා ඇති විට නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get phoneHasAccount => 'මෙම ජංගම අංකයට දැනටමත් ගිණුමක් ඇත.';
+
+  @override
+  String get accountCreated => 'ගිණුම සාදන ලදී. දැන් ඔවුන්ට පිවිසිය හැක.';
+
+  @override
+  String get wholeMohArea => 'සම්පූර්ණ MOH ප්‍රදේශය';
+
+  @override
+  String get viewOnly =>
+      'බැලීමට පමණි: අධීක්ෂකවරු වාර්තා නිවැරදි කරති, නමුත් අලුත් ඒවා එක් නොකරති.';
 }

@@ -60,11 +60,17 @@ class ApiClient {
     this.timeout = const Duration(seconds: 30),
     this.networkProfile,
     this.onTokenExpired,
-  })  : baseUrl = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl,
+  })  : _baseUrl = _trim(baseUrl),
         _http = client ?? http.Client();
 
-  /// e.g. `http://10.0.2.2:5000` (no trailing slash).
-  final String baseUrl;
+  String _baseUrl;
+
+  /// e.g. `http://10.0.2.2:5000` (no trailing slash). Can change while the
+  /// app runs: the tester screen points it at Toxiproxy for experiments.
+  String get baseUrl => _baseUrl;
+  set baseUrl(String url) => _baseUrl = _trim(url);
+
+  static String _trim(String url) => url.endsWith('/') ? url.substring(0, url.length - 1) : url;
   final Duration timeout;
 
   /// Sent as `X-Network-Profile` (4G / 3G / 2G) so server logs match the
@@ -152,6 +158,36 @@ class ApiClient {
         '/api/conflicts/$id/resolve',
         body: {'keep': keep},
         decode: (j) => ResolveResult.fromJson(j as Map<String, dynamic>),
+      );
+
+  /// `GET /api/staff` – staff of the admin's MOH division (admin only).
+  Future<ApiResult<List<StaffMember>>> staff() => _send(
+        'GET',
+        '/api/staff',
+        decode: (j) => (j as List).map((s) => StaffMember.fromJson(s as Map<String, dynamic>)).toList(),
+      );
+
+  /// `POST /api/staff`: [role] `phm` (needs [areaId]) or `supervisor`.
+  /// 409 `PHONE_ALREADY_REGISTERED` if the number has an account.
+  Future<ApiResult<StaffMember>> createStaff({
+    required String name,
+    required String phone,
+    required String role,
+    String? areaId,
+  }) =>
+      _send(
+        'POST',
+        '/api/staff',
+        body: {'name': name, 'phone': phone, 'role': role, 'areaId': areaId},
+        decode: (j) => StaffMember.fromJson(j as Map<String, dynamic>),
+      );
+
+  /// `POST /api/staff/{id}/revoke`: signs this person out of every phone
+  /// (lost phone). Returns how many phones were signed out.
+  Future<ApiResult<int>> revokeStaff(String id) => _send(
+        'POST',
+        '/api/staff/$id/revoke',
+        decode: (j) => ((j as Map<String, dynamic>)['revokedDevices'] as num).toInt(),
       );
 
   void close() => _http.close();

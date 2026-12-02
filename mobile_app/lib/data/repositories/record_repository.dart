@@ -68,26 +68,36 @@ class RecordRepository<T extends SyncRecord> {
   /// `updatedAt = now`, this phone's `deviceId`, `isDirty = true`.
   Future<T> create(T draft) async {
     final deviceId = await store.deviceId();
-    return db.transaction((txn) async {
-      final map = draft.toMap()
-        ..['id'] = draft.id.isEmpty ? _uuid.v4() : draft.id
-        ..['version'] = 1
-        ..['server_version'] = 0
-        ..['updated_at'] = _now()
-        ..['device_id'] = deviceId
-        ..['deleted'] = 0
-        ..['is_dirty'] = 1;
-      await txn.insert(table, map, conflictAlgorithm: ConflictAlgorithm.abort);
-      final saved = fromMap(map);
-      await _queue(
-        txn,
-        saved,
-        op: OutboxOp.upsert,
-        baseVersion: 0,
-        changedFields: saved.dataToJson().keys.toList(),
-      );
-      return saved;
-    });
+    return db.transaction((txn) => _insertNew(txn, draft, deviceId));
+  }
+
+  /// [create] for many records in ONE transaction (experiment seed data:
+  /// 5000 records in one go instead of 5000 transactions). Same rules: each
+  /// record gets its own outbox row, in list order.
+  Future<List<T>> createMany(List<T> drafts) async {
+    final deviceId = await store.deviceId();
+    return db.transaction((txn) async => [for (final d in drafts) await _insertNew(txn, d, deviceId)]);
+  }
+
+  Future<T> _insertNew(Transaction txn, T draft, String deviceId) async {
+    final map = draft.toMap()
+      ..['id'] = draft.id.isEmpty ? _uuid.v4() : draft.id
+      ..['version'] = 1
+      ..['server_version'] = 0
+      ..['updated_at'] = _now()
+      ..['device_id'] = deviceId
+      ..['deleted'] = 0
+      ..['is_dirty'] = 1;
+    await txn.insert(table, map, conflictAlgorithm: ConflictAlgorithm.abort);
+    final saved = fromMap(map);
+    await _queue(
+      txn,
+      saved,
+      op: OutboxOp.upsert,
+      baseVersion: 0,
+      changedFields: saved.dataToJson().keys.toList(),
+    );
+    return saved;
   }
 
   /// Saves an edit and queues it. Only fields that really changed are listed

@@ -8,6 +8,7 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/phone_number.dart';
 import '../../../data/repositories/app_repositories.dart';
 import '../../../l10n/l10n.dart';
+import '../../moh/area_field.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../forms/form_page.dart';
 import '../forms/form_rules.dart';
@@ -31,6 +32,18 @@ class _AddMotherScreenState extends State<AddMotherScreen> {
   final _age = TextEditingController();
   final _address = TextEditingController();
   final _weeks = TextEditingController();
+  final _area = TextEditingController();
+  List<String> _knownAreas = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    // An admin has no area of her own: offer the areas in the records.
+    context.read<AppRepositories>().mothers.areaIds().then((a) {
+      if (mounted) setState(() => _knownAreas = a);
+    });
+  }
+
   bool _pregnant = true;
   DateTime? _dueDate;
   bool _dueDateTouched = false;
@@ -39,7 +52,7 @@ class _AddMotherScreenState extends State<AddMotherScreen> {
 
   @override
   void dispose() {
-    for (final c in [_name, _phone, _age, _address, _weeks]) {
+    for (final c in [_name, _phone, _age, _address, _weeks, _area]) {
       c.dispose();
     }
     super.dispose();
@@ -58,7 +71,7 @@ class _AddMotherScreenState extends State<AddMotherScreen> {
     if (!_form.currentState!.validate()) return;
     final entry = PhmEntry(context.read<AppRepositories>());
     final t = AppLocalizations.of(context);
-    final areaId = context.read<AuthController>().session?.user.areaId ?? '';
+    final areaId = context.read<AuthController>().session?.user.areaId ?? _area.text.trim().toLowerCase();
     final phone = PhoneNumber.normalise(_phone.text)!;
 
     setState(() => _busy = true);
@@ -93,6 +106,7 @@ class _AddMotherScreenState extends State<AddMotherScreen> {
     final rules = FormRules(t);
     final today = widget._clock();
     final digits = [FilteringTextInputFormatter.digitsOnly];
+    final user = context.read<AuthController>().session?.user;
 
     return FormPage(
       title: t.addMother,
@@ -116,6 +130,13 @@ class _AddMotherScreenState extends State<AddMotherScreen> {
           validator: (v) => rules.wholeNumber(v, 14, 55),
         ),
         LabeledField(label: t.addressLabel, controller: _address, validator: rules.required),
+        if (user?.areaId == null)
+          AreaField(
+            controller: _area,
+            mohId: user?.mohId ?? '',
+            knownAreas: _knownAreas,
+            example: _knownAreas.firstOrNull ?? '${user?.mohId ?? 'moh'}-east',
+          ),
         Text(t.pregnantNow, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 14)),
         ChoiceToggle<bool>(
           options: [ChoiceOption(true, t.yes), ChoiceOption(false, t.no)],

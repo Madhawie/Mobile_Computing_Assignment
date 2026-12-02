@@ -12,7 +12,6 @@ import '../features/common/auth/set_pin_screen.dart';
 import '../features/common/auth/unlock_screen.dart';
 import '../data/repositories/app_repositories.dart';
 import '../core/network/api_client.dart';
-import '../features/common/home_placeholder.dart';
 import '../features/phm/conflicts/conflicts_screen.dart';
 import '../features/phm/conflicts/conflicts_view_model.dart';
 import '../features/phm/dashboard/today_screen.dart';
@@ -39,6 +38,17 @@ import '../features/parent/home/mother_view_model.dart';
 import '../features/parent/mother_shell.dart';
 import '../features/parent/pregnancy/pregnancy_screen.dart';
 import '../features/parent/vaccines/vaccines_screen.dart';
+import '../core/constants/user_role.dart';
+import '../features/moh/moh_shell.dart';
+import '../features/moh/moh_view_model.dart';
+import '../features/moh/mothers/moh_mothers_screen.dart';
+import '../features/moh/overview/moh_overview_screen.dart';
+import '../features/moh/reports/moh_reports_screen.dart';
+import '../features/moh/staff/add_staff_screen.dart';
+import '../features/moh/staff/staff_screen.dart';
+import '../features/moh/staff/staff_view_model.dart';
+import '../features/tester/tester_screen.dart';
+import '../features/tester/tester_view_model.dart';
 import 'routes.dart';
 
 /// The app's screens. go_router asks [authRedirect] before every move and
@@ -105,6 +115,19 @@ GoRouter createRouter(AuthController auth) => GoRouter(
           path: '/phm/mother/:id/visit',
           builder: (_, state) => AntenatalVisitScreen(motherId: state.pathParameters['id']!),
         ),
+        // Hidden experiment tools (long press on the Sync title).
+        GoRoute(
+          path: Routes.phmTester,
+          builder: (context, _) => ChangeNotifierProvider(
+            create: (c) => TesterViewModel(
+              repos: c.read<AppRepositories>(),
+              api: c.read<ApiClient>(),
+              sync: c.read<SyncController>(),
+              areaId: _areaOf(auth),
+            )..load(),
+            child: const TesterScreen(),
+          ),
+        ),
         GoRoute(
           path: Routes.phmConflicts,
           builder: (context, _) => ChangeNotifierProvider(
@@ -140,8 +163,46 @@ GoRouter createRouter(AuthController auth) => GoRouter(
             ),
           ],
         ),
-        // MOH home: real screens on Day 17.
-        GoRoute(path: Routes.mohHome, builder: (_, _) => const HomePlaceholder()),
+        // MOH office (supervisor, admin): one view model for the tabs.
+        ShellRoute(
+          builder: (context, state, child) => ChangeNotifierProvider(
+            create: (c) => MohViewModel(c.read<AppRepositories>(),
+                mohId: auth.session?.user.mohId ?? '', sync: _syncOf(c))..load(),
+            child: MohShell(location: state.uri.path, isAdmin: auth.role == UserRole.admin, child: child),
+          ),
+          routes: [
+            GoRoute(path: Routes.mohHome, builder: (_, _) => const MohOverviewScreen()),
+            GoRoute(
+              path: Routes.mohMothers,
+              builder: (_, _) => MohMothersScreen(canAdd: auth.role == UserRole.admin),
+            ),
+            GoRoute(path: Routes.mohReports, builder: (_, _) => const MohReportsScreen()),
+            GoRoute(
+              path: Routes.mohStaff,
+              redirect: (_, _) => auth.role == UserRole.admin ? null : Routes.mohHome,
+              builder: (context, _) => ChangeNotifierProvider(
+                create: (c) => StaffViewModel(c.read<ApiClient>())..load(),
+                child: const StaffScreen(),
+              ),
+            ),
+          ],
+        ),
+        GoRoute(
+          path: Routes.mohAddStaff,
+          redirect: (_, _) => auth.role == UserRole.admin ? null : Routes.mohHome,
+          builder: (context, _) => FutureBuilder<List<String>>(
+            future: context.read<AppRepositories>().mothers.areaIds(),
+            builder: (_, snap) => AddStaffScreen(knownAreas: snap.data ?? const []),
+          ),
+        ),
+        GoRoute(
+          path: '/moh/mother/:id',
+          builder: (context, state) => ChangeNotifierProvider(
+            create: (c) => MotherDetailViewModel(c.read<AppRepositories>(),
+                motherId: state.pathParameters['id']!)..load(),
+            child: MotherDetailScreen(readOnly: auth.role != UserRole.admin),
+          ),
+        ),
       ],
     );
 
@@ -185,5 +246,10 @@ String? authRedirect(AuthController auth, String location) {
   if (Routes.signInScreens.contains(location)) return home;
   const homes = [Routes.motherHome, Routes.phmHome, Routes.mohHome];
   final otherHome = homes.any((h) => h != home && (location == h || location.startsWith('$h/')));
+  // MOH staff open the PHM's record pages and forms (not her tabs).
+  final mohStaff = auth.role == UserRole.supervisor || auth.role == UserRole.admin;
+  if (otherHome && mohStaff && location.startsWith('${Routes.phmHome}/') && !Routes.phmTabs.contains(location)) {
+    return null;
+  }
   return otherHome ? home : null;
 }

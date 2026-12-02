@@ -13,11 +13,12 @@ class MotherFixture {
   final Child boy;
 }
 
-Future<MotherFixture> addTestFamily(AppRepositories repos, DateTime today, {String motherId = 'm-1'}) async {
+Future<MotherFixture> addTestFamily(AppRepositories repos, DateTime today,
+    {String motherId = 'm-1', String areaId = 'glg-east'}) async {
   final d = dateOnly(today);
   final mother = await repos.mothers.create(Mother(
     id: motherId, version: 0, updatedAt: d, deviceId: '', fullName: 'Test Mother', phone: '+94771234567',
-    age: 29, address: 'Test Road', areaId: 'glg-east', isPregnant: true, gestationWeeks: 26,
+    age: 29, address: 'Test Road', areaId: areaId, isPregnant: true, gestationWeeks: 26,
     dueDate: d.add(const Duration(days: 12 * 7)),
   ));
   await repos.visits.create(MaternalVisit(

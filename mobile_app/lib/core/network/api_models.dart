@@ -198,3 +198,36 @@ class ResolveResult {
         record: j['record'] as Map<String, dynamic>,
       );
 }
+
+/// One staff account from `GET /api/staff` (admin only, api.md 9.6).
+class StaffMember {
+  const StaffMember({
+    required this.id,
+    required this.name,
+    required this.phone,
+    required this.role,
+    required this.isActive,
+    required this.createdAt,
+    this.areaId,
+  });
+
+  final String id;
+  final String name;
+  final String phone;
+
+  /// `phm`, `supervisor` or `admin`.
+  final String role;
+  final String? areaId;
+  final bool isActive;
+  final DateTime createdAt;
+
+  factory StaffMember.fromJson(Map<String, dynamic> j) => StaffMember(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        phone: j['phone'] as String,
+        role: j['role'] as String,
+        areaId: j['areaId'] as String?,
+        isActive: j['isActive'] as bool? ?? true,
+        createdAt: parseTimestamp(j['createdAt']),
+      );
+}

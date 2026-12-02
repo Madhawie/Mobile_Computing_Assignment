@@ -9,6 +9,42 @@ Scripts and data for comparing the sync strategies S1 / S2 / S3 (E1–E6).
 | `data/` | Raw CSV exported from the app's `sync_log` (one file per experiment) |
 | `results/` | Graphs and tables used in the report |
 
+## Running an experiment (E1–E4)
+
+Three parts work together; every sync writes one labelled row to the phone's `sync_log`
+(and one to the server's log).
+
+| Where | Tool | Does |
+|---|---|---|
+| Server | `scripts/server_admin.py` | `reset`, `seed --mothers N`, `stats`, `csv` (server log) |
+| Mac | `scripts/network_profile.py` (Toxiproxy) | `setup`, `set 4G/3G/2G/none`, `drops --every 5` |
+| Phone | hidden **Tester settings** (long press on the title of the Sync tab) | strategy, network label, server address, add 50/500/1000/5000 records, edit 1/10/50 %, run N times, save CSV |
+
+One measured configuration, for example E1 with 500 records and S2:
+
+1. Server: `python3 experiments/scripts/server_admin.py reset`
+2. Mac: `python3 experiments/scripts/network_profile.py set none`; phone tester: network `direct`,
+   server `http://10.0.2.2:8666` (emulator through Toxiproxy) or `http://<Mac IP>:8666` (real phone).
+3. Phone tester: **Empty phone**, **Add 500**, then **Send now** once on the Sync tab with S3. This is the baseline,
+   so the server and phone hold the same records. It isn't one of the measured runs.
+4. Mac: `network_profile.py set 4G` (or 3G / 2G for E3); phone tester: the same network label.
+5. Phone tester: strategy S2, experiment `E1`, changed 10 %, runs 5 → **Run test 5 times**.
+   Labels look like `E1-n500-c10-S2-4G-r3` (experiment, records, % changed, strategy, network, run).
+6. Repeat 3–5 for S1 and S3 and for 50 / 5000 records.
+7. Phone tester: **Save results (CSV)**, then on the Mac:
+   `sh experiments/scripts/pull_phone_log.sh e1_data_volume` (debug build), and
+   `python3 experiments/scripts/server_admin.py csv --out experiments/data/e1_server_log.csv`.
+
+- **E2** is the same with 1000 records and changed 1 / 10 / 50 %.
+- **E4:** run `network_profile.py drops --every 2|5|10 --down 1 --for 120` while the phone runs at 3G. Then compare the phone's log (retries, duplicates) with `server_admin.py stats`: no record should be lost or doubled.
+- **E5:** use `clinic_simulator.py` (Maleesha's) as the second device.
+
+Before measuring, turn **Send automatically** off (the tester does it when a run starts), so no unlabelled sync
+runs in between. Build the app in profile mode (`flutter run --profile`) for timings; debug builds are slower.
+`adb run-as` only reads a debug build's files, so with a profile build use **Copy results (CSV)** on the
+tester screen and paste into `experiments/data/<name>.csv` (or pull the file after reinstalling as debug: the
+log stays only if the app is not uninstalled).
+
 ## Checking the real API
 
 `scripts/api_check.py` sends the app's exact JSON to a running API as two devices and prints

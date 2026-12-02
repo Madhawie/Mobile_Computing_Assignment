@@ -781,4 +781,181 @@ class AppLocalizationsTa extends AppLocalizations {
   String birthWeightValue(String weight) {
     return 'பிறப்பு எடை $weight';
   }
+
+  @override
+  String get tabOverview => 'மேலோட்டம்';
+
+  @override
+  String get tabMothers => 'தாய்மார்கள்';
+
+  @override
+  String get tabReports => 'அறிக்கைகள்';
+
+  @override
+  String get tabStaff => 'பணியாளர்கள்';
+
+  @override
+  String mohName(String name) {
+    return 'MOH $name';
+  }
+
+  @override
+  String get areaOverview => 'பகுதி மேலோட்டம்';
+
+  @override
+  String get childrenUnder5 => '5 வயதுக்குட்பட்ட குழந்தைகள்';
+
+  @override
+  String get pregnantMothers => 'கர்ப்பிணித் தாய்மார்கள்';
+
+  @override
+  String get weighingUpToDate => 'எடை பார்த்தல் சரியான நேரத்தில்';
+
+  @override
+  String get vaccinesOnTime => 'தடுப்பூசிகள் சரியான நேரத்தில்';
+
+  @override
+  String get phmAreas => 'PHM பகுதிகள்';
+
+  @override
+  String areaLine(int mothers, int children, int watch) {
+    return '$mothers தாய்மார் · $children குழந்தைகள் · கவனிக்க $watch';
+  }
+
+  @override
+  String lastRecordOn(String date) {
+    return 'கடைசிப் பதிவு $date';
+  }
+
+  @override
+  String quietDays(int days) {
+    return '$days நாட்களாகப் புதிய பதிவுகள் இல்லை';
+  }
+
+  @override
+  String countedOnPhone(String lastSync) {
+    return 'இந்தத் தொலைபேசியிலுள்ள பதிவுகளிலிருந்து எண்ணப்பட்டது. $lastSync';
+  }
+
+  @override
+  String get noAreaRecords =>
+      'இன்னும் பதிவுகள் ஒத்திசைக்கப்படவில்லை. ஒத்திசைக்க கீழே இழுக்கவும்.';
+
+  @override
+  String get monthlyReport => 'மாதாந்த அறிக்கை';
+
+  @override
+  String get childrenWeighed => 'எடை பார்க்கப்பட்ட குழந்தைகள்';
+
+  @override
+  String get lowWeightCount => 'குறைந்த எடை (செம்மஞ்சள் அல்லது சிவப்பு)';
+
+  @override
+  String get vaccinesGiven => 'வழங்கப்பட்ட தடுப்பூசிகள்';
+
+  @override
+  String get childrenVaccinesLate => 'தடுப்பூசி தாமதமான குழந்தைகள்';
+
+  @override
+  String get pregnancyVisitsCount => 'கர்ப்பகால வருகைகள்';
+
+  @override
+  String get babiesBorn => 'பிறந்த குழந்தைகள்';
+
+  @override
+  String get copyReport => 'அறிக்கையை நகலெடு (CSV)';
+
+  @override
+  String get reportCopied =>
+      'அறிக்கை நகலெடுக்கப்பட்டது. விரிதாள் அல்லது மின்னஞ்சலில் ஒட்டவும்.';
+
+  @override
+  String get reportNote =>
+      'இந்தத் தொலைபேசிக்கு ஒத்திசைக்கப்பட்ட பதிவுகள் மட்டுமே எண்ணப்படும். இன்னும் பதிவுகளை அனுப்பாத பகுதி சேர்க்கப்படவில்லை.';
+
+  @override
+  String get staffAccounts => 'பணியாளர் கணக்குகள்';
+
+  @override
+  String get addStaffAccount => 'பணியாளர் கணக்கைச் சேர்';
+
+  @override
+  String get roleLabel => 'பங்கு';
+
+  @override
+  String get staffRolePhm => 'PHM';
+
+  @override
+  String get staffRoleSupervisor => 'மேற்பார்வையாளர்';
+
+  @override
+  String get staffRoleAdmin => 'நிர்வாகி';
+
+  @override
+  String get supervisorHelp =>
+      'PHNS, SPHM அல்லது MOH: எல்லாப் பகுதிகளையும் பார்க்கலாம், பதிவுகளைத் திருத்தலாம், ஆனால் புதியவற்றைச் சேர்க்காது.';
+
+  @override
+  String get areaLabel => 'PHM பகுதி';
+
+  @override
+  String areaHint(String example) {
+    return 'எ.கா. $example';
+  }
+
+  @override
+  String areaRequired(String example) {
+    return 'இந்த MOH இன் பகுதியைத் தேர்ந்தெடுக்கவும், எ.கா. $example.';
+  }
+
+  @override
+  String get staffFirstSignIn =>
+      'முதல் உள்நுழைவில் SMS குறியீடு கிடைக்கும், பின்னர் தங்கள் 4 இலக்க PIN ஐ அமைப்பார்கள்.';
+
+  @override
+  String get createAccount => 'கணக்கை உருவாக்கு';
+
+  @override
+  String get staffActive => 'செயலில்';
+
+  @override
+  String get staffBlocked => 'தடுக்கப்பட்டது';
+
+  @override
+  String get signOutPhones => 'எல்லாத் தொலைபேசிகளிலிருந்தும் வெளியேற்று';
+
+  @override
+  String signOutPhonesConfirm(String name) {
+    return '$name ஐ எல்லாத் தொலைபேசிகளிலிருந்தும் வெளியேற்றவா? தொலைபேசி தொலைந்தால் இதைப் பயன்படுத்தவும். அனுப்பிய பதிவுகள் சேவையகத்தில் இருக்கும்.';
+  }
+
+  @override
+  String phonesSignedOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count தொலைபேசிகள் வெளியேற்றப்பட்டன.',
+      one: '1 தொலைபேசி வெளியேற்றப்பட்டது.',
+      zero: 'எந்தத் தொலைபேசியும் உள்நுழையவில்லை.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staffNeedsSignal =>
+      'பணியாளர் கணக்குகள் சேவையகத்தில் உள்ளன. சிக்னல் கிடைக்கும்போது மீண்டும் முயலவும்.';
+
+  @override
+  String get phoneHasAccount => 'இந்த மொபைல் எண்ணுக்கு ஏற்கனவே கணக்கு உள்ளது.';
+
+  @override
+  String get accountCreated =>
+      'கணக்கு உருவாக்கப்பட்டது. அவர்கள் இப்போது உள்நுழையலாம்.';
+
+  @override
+  String get wholeMohArea => 'முழு MOH பகுதி';
+
+  @override
+  String get viewOnly =>
+      'பார்வைக்கு மட்டும்: மேற்பார்வையாளர்கள் பதிவுகளைத் திருத்துவர், ஆனால் புதியவற்றைச் சேர்க்க மாட்டார்கள்.';
 }
