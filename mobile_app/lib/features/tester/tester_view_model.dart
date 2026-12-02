@@ -39,6 +39,10 @@ class TesterViewModel extends ChangeNotifier {
   int changedPercent = 10;
   int runs = 5;
 
+  /// Pull overlap for measured runs: 0 (fair between strategies) or 50
+  /// (as the app syncs normally, to measure what the overlap costs).
+  int overlap = 0;
+
   // What the phone holds and what happened.
   int records = 0;
   int logRows = 0;
@@ -117,7 +121,12 @@ class TesterViewModel extends ChangeNotifier {
         doneRuns = 0;
         results = [];
         final plan = RunPlan(
-            experiment: experiment, strategy: strategy, network: network, changedPercent: changedPercent, runs: runs);
+            experiment: experiment,
+            strategy: strategy,
+            network: network,
+            changedPercent: changedPercent,
+            runs: runs,
+            overlap: overlap);
         results = await runner.run(plan, onRun: (i, r) {
           doneRuns = i;
           results = [...results, r];

@@ -122,8 +122,28 @@ void main() {
         onRun: (i, _) => runs.add(i),
       );
       expect(runs, [1, 2, 3]);
-      expect(results.map((r) => r.log.runLabel), ['E2-n18-c10-S2-3G-r1', 'E2-n18-c10-S2-3G-r2', 'E2-n18-c10-S2-3G-r3']);
+      expect(results.map((r) => r.log.runLabel),
+          ['E2-n18-c10-S2-3G-o0-r1', 'E2-n18-c10-S2-3G-o0-r2', 'E2-n18-c10-S2-3G-o0-r3']);
       expect(results.every((r) => r.log.changedCount == 2 && r.log.networkProfile == '3G' && r.success), isTrue);
+    });
+
+    test('order effect: after S1, an S2 run with overlap 50 re-downloads everything; overlap 0 only its own changes',
+        () async {
+      await SeedLoader(repos, today: today).load(18, areaId: 'glg-east');
+      engine.overlap = 50; // as the app runs
+      await engine.syncNow();
+      final runner = ExperimentRunner(repos, engine);
+      const s1 = RunPlan(experiment: 'E1', strategy: FullSync(), network: 'direct', changedPercent: 10, runs: 1);
+      Future<int> s2Received(int overlap) async {
+        await runner.run(s1); // S1 rewrites all 18 records on the server
+        final r = await runner.run(RunPlan(
+            experiment: 'E1', strategy: const DeltaSync(), network: 'direct', changedPercent: 10, runs: 1, overlap: overlap));
+        return r.single.pull!.received;
+      }
+
+      expect(await s2Received(50), 18); // the window holds S1's 18 rewrites
+      expect(await s2Received(0), 2); // only the 2 records it just sent
+      expect(engine.overlap, 50); // normal syncs keep the safety overlap
     });
 
     test('S1 sends every record even when 1 % changed', () async {

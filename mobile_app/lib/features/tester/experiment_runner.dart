@@ -16,6 +16,7 @@ class RunPlan {
     required this.network,
     required this.changedPercent,
     required this.runs,
+    this.overlap = 0,
   });
 
   /// `E1`, `E2` …: the first part of every run label.
@@ -29,9 +30,12 @@ class RunPlan {
   final int changedPercent;
   final int runs;
 
-  /// `E2-n1000-c10-S3-3G-r4`: everything needed to group runs in pandas.
+  /// Pull overlap for these runs (0 = only what is new; the app uses 50).
+  final int overlap;
+
+  /// `E2-n1000-c10-S3-3G-o0-r4`: everything needed to group runs in pandas.
   String label(int records, int run) =>
-      '$experiment-n$records-c$changedPercent-${strategy.name}-$network-r$run';
+      '$experiment-n$records-c$changedPercent-${strategy.name}-$network-o$overlap-r$run';
 }
 
 /// Runs an experiment on the phone: before each run, edit [RunPlan.changedPercent]
@@ -100,17 +104,23 @@ class ExperimentRunner {
   Future<List<SyncResult>> run(RunPlan plan, {void Function(int run, SyncResult result)? onRun}) async {
     _stop = false;
     final results = <SyncResult>[];
-    for (var i = 1; i <= plan.runs && !_stop; i++) {
-      final n = await recordCount();
-      final label = plan.label(n, i);
-      await editPercent(plan.changedPercent, label, run: i);
-      SyncResult? result;
-      // Auto-sync may be running; wait for it rather than skip the run.
-      while ((result = await engine.syncNow(strategy: plan.strategy, runLabel: label)) == null) {
-        await Future<void>.delayed(const Duration(milliseconds: 300));
+    final appOverlap = engine.overlap;
+    engine.overlap = plan.overlap;
+    try {
+      for (var i = 1; i <= plan.runs && !_stop; i++) {
+        final n = await recordCount();
+        final label = plan.label(n, i);
+        await editPercent(plan.changedPercent, label, run: i);
+        SyncResult? result;
+        // Auto-sync may be running; wait for it rather than skip the run.
+        while ((result = await engine.syncNow(strategy: plan.strategy, runLabel: label)) == null) {
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+        }
+        results.add(result!);
+        onRun?.call(i, result);
       }
-      results.add(result!);
-      onRun?.call(i, result);
+    } finally {
+      engine.overlap = appOverlap; // normal syncs keep the safety overlap
     }
     return results;
   }

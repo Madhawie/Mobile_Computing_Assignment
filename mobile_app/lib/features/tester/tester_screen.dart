@@ -148,6 +148,14 @@ class _TesterScreenState extends State<TesterScreen> {
                     selected: vm.runs,
                     onChanged: (r) => setState(() => vm.runs = r),
                   ),
+                  const SizedBox(height: 8),
+                  const Text('Pull overlap (0 = fair comparison, 50 = as the app normally syncs)'),
+                  const SizedBox(height: 6),
+                  ChoiceToggle<int>(
+                    options: const [ChoiceOption(0, '0'), ChoiceOption(50, '50')],
+                    selected: vm.overlap,
+                    onChanged: (o) => setState(() => vm.overlap = o),
+                  ),
                   const SizedBox(height: 12),
                   PrimaryButton(
                     label: vm.busy ? 'Run ${vm.doneRuns + 1} of ${vm.runs}…' : 'Run test ${vm.runs} times',

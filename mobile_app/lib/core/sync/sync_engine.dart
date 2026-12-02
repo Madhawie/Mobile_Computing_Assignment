@@ -51,7 +51,10 @@ class SyncEngine {
   final int pageSize;
 
   /// Pull starts this many change numbers before the cursor (see [Puller]).
-  final int overlap;
+  /// 50 in the app; the tester sets 0 for measured runs, because the
+  /// overlap re-downloads records whose number depends on the runs before
+  /// (an order effect between strategies).
+  int overlap;
   final Backoff backoff;
 
   /// Waits between retries (replaced in tests so they do not really wait).
