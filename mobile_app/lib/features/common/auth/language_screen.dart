@@ -20,12 +20,13 @@ class LanguageScreen extends StatelessWidget {
     final current = context.watch<AuthController>().language;
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+        // Scrolls on small phones or with large text, instead of overflowing.
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(child: BloomLogo(size: 112)),
+              const Center(child: BloomLogo(size: 96)),
               const SizedBox(height: 16),
               Text(t.welcome,
                   textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
