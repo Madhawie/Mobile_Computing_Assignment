@@ -2,7 +2,6 @@
 library;
 
 export 'app_bottom_nav.dart';
-export 'bloom_logo.dart';
 export 'choice_toggle.dart';
 export 'date_field.dart';
 export 'labeled_field.dart';

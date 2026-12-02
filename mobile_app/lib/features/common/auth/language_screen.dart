@@ -7,7 +7,6 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/constants/app_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/l10n.dart';
-import '../../../shared/widgets/bloom_logo.dart';
 
 /// C1 · Choose language. First screen on a new phone.
 /// Each language is written in its own script so anyone can find theirs.
@@ -26,7 +25,11 @@ class LanguageScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(child: BloomLogo(size: 96)),
+              // Opening illustration (assets/brand/README.md says where it comes from).
+              Center(
+                child: Image.asset('assets/brand/opening.webp',
+                    height: 200, semanticLabel: 'A mother holding her baby'),
+              ),
               const SizedBox(height: 16),
               Text(t.welcome,
                   textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
