@@ -218,6 +218,12 @@ def main(argv=None):
                         help="output folder (default: experiments/results)")
     args = parser.parse_args(argv)
 
+    missing = [str(p) for p in args.csv if not p.is_file()]
+    if missing:
+        print("CSV not found: " + ", ".join(missing))
+        print("Save the results on the phone's tester screen first (see experiments/README.md).")
+        return 1
+
     rows, skipped = read_rows(args.csv)
     if not rows:
         print("No labelled runs found (labels look like E1-n500-c10-S2-4G-o0-r1).")

@@ -80,6 +80,10 @@ class SummariseTest(unittest.TestCase):
         self.assertEqual(s2["conflicts"], 2)
         self.assertEqual(s2["time_sd_ms"], 0)  # one run: no spread
 
+    def test_missing_file_gives_a_message_not_a_crash(self):
+        with tempfile.TemporaryDirectory() as out:
+            self.assertEqual(analyse.main(["no_such_file.csv", "--out", out]), 1)
+
     def test_writes_summary_files(self):
         path = self.write([row("E2-n1000-c1-S3-4G-o0-r1", 120)])
         with tempfile.TemporaryDirectory() as out:
