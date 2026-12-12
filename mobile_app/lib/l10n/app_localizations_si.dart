@@ -88,6 +88,12 @@ class AppLocalizationsSi extends AppLocalizations {
   String get yourMobileNumber => 'ඔබේ ජංගම දුරකථන අංකය';
 
   @override
+  String get motherMobileNumber => 'මවගේ ජංගම දුරකථන අංකය';
+
+  @override
+  String get mobileNumber => 'ජංගම දුරකථන අංකය';
+
+  @override
   String get sendCode => 'කේතය යවන්න';
 
   @override
