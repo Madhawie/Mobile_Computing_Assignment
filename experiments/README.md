@@ -45,6 +45,26 @@ runs in between. Build the app in profile mode (`flutter run --profile`) for tim
 tester screen and paste into `experiments/data/<name>.csv` (or pull the file after reinstalling as debug: the
 log stays only if the app is not uninstalled).
 
+## Summarising the results
+
+`scripts/analyse.py` groups the labelled syncs of one or more CSVs by configuration
+(all runs `r1..rN` of the same label) and writes mean / median / p95 sync time and mean bytes:
+
+```bash
+python3 experiments/scripts/analyse.py experiments/data/e1_data_volume.csv
+python3 experiments/scripts/analyse.py experiments/data/e*.csv --name e1_e3
+python3 -m unittest experiments/scripts/test_analyse.py -v
+```
+
+- Output: `results/<name>_summary.csv` and `<name>_summary.md` (a table for the report).
+- With matplotlib installed (`python3 -m pip install --user matplotlib`) it also draws
+  `results/<name>_e1.png` / `_e2.png` / `_e3.png`: sync time (mean ± SD) and data per strategy
+  against records, % changed or network.
+- Unlabelled syncs (the baseline sync, normal app use) are skipped. Failed runs are counted
+  but left out of the timings.
+- p95 uses the nearest-rank method, so with 5 runs it is the slowest run.
+- Only standard library for the numbers; no pandas needed.
+
 ## Checking the real API
 
 `scripts/api_check.py` sends the app's exact JSON to a running API as two devices and prints
